@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="340" viewBox="0 0 520 340" role="img" aria-label="Be still, but awake. — آرام باش، اما بیدار.. Explore the repositories.">
+<title>Be still, but awake. — آرام باش، اما بیدار.. Explore the repositories.</title>
+<defs><clipPath id="ftClip"><path d="M0,0 H520 V322 Q520,340 502,340 H18 Q0,340 0,322 Z"/></clipPath>
+  <linearGradient id="fSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04060f"/><stop offset=".68" stop-color="#050a19"/><stop offset="1" stop-color="#0a1736"/></linearGradient>
+  <linearGradient id="fSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1532"/><stop offset=".4" stop-color="#050d20"/><stop offset="1" stop-color="#02040b"/></linearGradient>
+  <linearGradient id="fAurora" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4cd7ff" stop-opacity="0"/><stop offset=".35" stop-color="#4cd7ff" stop-opacity=".65"/><stop offset=".7" stop-color="#8b7cf6" stop-opacity=".75"/><stop offset="1" stop-color="#ff7eb6" stop-opacity="0"/></linearGradient>
+  <linearGradient id="fBeam" x1="463" y1="210" x2="350" y2="196" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".42"/><stop offset=".3" stop-color="#f6c177" stop-opacity=".16"/><stop offset="1" stop-color="#8b7cf6" stop-opacity="0"/></linearGradient>
+  <linearGradient id="fTower" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#050a17"/><stop offset=".55" stop-color="#0b142a"/><stop offset="1" stop-color="#2a426f"/></linearGradient>
+  <linearGradient id="fStar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#5fd8ff"/></linearGradient>
+  <radialGradient id="fMoonHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c7d9ff" stop-opacity=".32"/><stop offset=".45" stop-color="#9fb9ff" stop-opacity=".1"/><stop offset="1" stop-color="#9fb9ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="fLamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe1a6" stop-opacity=".6"/><stop offset="1" stop-color="#f6c177" stop-opacity="0"/></radialGradient>
+  <radialGradient id="fStarHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8b7cf6" stop-opacity=".32"/><stop offset="1" stop-color="#8b7cf6" stop-opacity="0"/></radialGradient>
+  <filter id="fBlur" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="fGlow" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><style>
+.tw0{animation:tw 3.8s ease-in-out infinite}
+.tw1{animation:tw 5.4s ease-in-out -1.8s infinite}
+.tw2{animation:tw 7.2s ease-in-out -3.6s infinite}
+@keyframes tw{0%,100%{opacity:.22}50%{opacity:1}}
+.blink{animation:blink 1.15s step-end infinite}
+@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}
+.blinkSoft{animation:blinkSoft 3.2s ease-in-out infinite}
+@keyframes blinkSoft{0%,100%{opacity:.35}50%{opacity:1}}
+.steam{animation:steam 4.2s ease-in-out infinite}
+.steam2{animation-delay:-1.4s}
+.steam3{animation-delay:-2.7s}
+@keyframes steam{0%{opacity:0;transform:translateY(3px)}35%{opacity:.48}100%{opacity:0;transform:translateY(-9px)}}
+.rain{animation:rain 1.9s linear infinite}
+.rain2{animation-duration:2.5s;animation-delay:-.8s}
+.rain3{animation-duration:3.1s;animation-delay:-1.6s}
+@keyframes rain{0%{opacity:0;transform:translate(0,-8px)}18%{opacity:.34}100%{opacity:0;transform:translate(-9px,28px)}}
+.beamPulse{animation:beamPulse 8s ease-in-out infinite}
+@keyframes beamPulse{0%,100%{opacity:.74}48%{opacity:1}}
+.screenPulse{animation:screenPulse 5.5s ease-in-out infinite}
+@keyframes screenPulse{0%,100%{opacity:.82}50%{opacity:1}}
+.neonPulse{animation:neonPulse 5s ease-in-out infinite}
+@keyframes neonPulse{0%,100%{opacity:.86}45%{opacity:1}52%{opacity:.78}60%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important}}
+</style>
+<g clip-path="url(#ftClip)">
+<rect width="520" height="340" fill="#04060f"/>
+<rect x="0" y="0" width="520" height="236" fill="url(#fSky)"/>
+<circle cx="118.24" cy="10.16" r="1.05" fill="#ffffff" opacity="0.54"/><circle cx="185.41" cy="10.32" r="0.37" fill="#7fdcff" opacity="0.33"/><circle cx="102.58" cy="10.53" r="0.99" fill="#ffe4f1" opacity="0.69"/><circle cx="15.53" cy="12.82" r="0.93" fill="#c7b6ff" opacity="0.25"/><circle cx="504.96" cy="10.66" r="0.89" fill="#dfe8ff" opacity="0.56"/><circle cx="85.11" cy="20.01" r="1.06" fill="#a9bcff" opacity="0.75" class="tw1"/><circle cx="387.07" cy="16.82" r="0.4" fill="#7fdcff" opacity="0.54" class="tw2"/><circle cx="57.59" cy="22.76" r="0.99" fill="#8ea6ff" opacity="0.61"/><circle cx="322.58" cy="11.32" r="0.57" fill="#a9bcff" opacity="0.34" class="tw0"/><circle cx="476.56" cy="20.76" r="0.62" fill="#7fdcff" opacity="0.64" class="tw1"/><circle cx="118.68" cy="17.94" r="0.68" fill="#c7b6ff" opacity="0.46"/><circle cx="460.53" cy="14.72" r="0.82" fill="#a9bcff" opacity="0.27"/><circle cx="103.53" cy="15.22" r="1.12" fill="#dfe8ff" opacity="0.66"/><circle cx="498.37" cy="14.11" r="0.5" fill="#ffe4f1" opacity="0.6"/><circle cx="209.71" cy="16.42" r="0.88" fill="#7fdcff" opacity="0.27"/><circle cx="320.51" cy="16.64" r="0.88" fill="#ffffff" opacity="0.22" class="tw1"/><circle cx="87.29" cy="19.87" r="0.36" fill="#a9bcff" opacity="0.55"/><circle cx="490.33" cy="10.58" r="0.99" fill="#ffe4f1" opacity="0.73" class="tw2"/><circle cx="330.48" cy="10.71" r="0.82" fill="#dfe8ff" opacity="0.44"/><circle cx="145.25" cy="13.36" r="1.1" fill="#8ea6ff" opacity="0.23"/><circle cx="101.21" cy="15.59" r="0.93" fill="#8ea6ff" opacity="0.57"/><circle cx="218.66" cy="18.8" r="0.81" fill="#ffe4f1" opacity="0.37"/><circle cx="171.84" cy="18.05" r="0.93" fill="#8ea6ff" opacity="0.8"/><circle cx="495.79" cy="15.57" r="0.76" fill="#dfe8ff" opacity="0.38"/><circle cx="360.36" cy="23.47" r="0.53" fill="#dfe8ff" opacity="0.27"/><circle cx="235.54" cy="23.68" r="0.84" fill="#dfe8ff" opacity="0.23"/><circle cx="473.49" cy="16.38" r="1.11" fill="#ffffff" opacity="0.63" class="tw1"/><circle cx="380.64" cy="16.87" r="0.45" fill="#ffe4f1" opacity="0.76" class="tw2"/><circle cx="293.14" cy="19.97" r="1.47" fill="#7fdcff" opacity="0.41"/><path d="M288.64,19.97 H297.64 M293.14,15.47 V24.47" stroke="#7fdcff" stroke-width=".6" opacity="0.23"/><circle cx="356.02" cy="17.43" r="0.66" fill="#ffffff" opacity="0.51"/>
+<g fill="none" stroke-linecap="round" filter="url(#fBlur)" opacity=".45"><path d="M-20,202 C114.4,148 218.4,210 322.4,178 C416,152 468,196 540,172" stroke="url(#fAurora)" stroke-width="24"/></g>
+<circle cx="432" cy="54" r="38" fill="url(#fMoonHalo)"/>
+<circle cx="432" cy="54" r="10" fill="#e9f0ff" filter="url(#fGlow)"/>
+<circle cx="435.8" cy="51.8" r="9.4" fill="#050a19"/>
+
+<polygon points="460,205 350,168 350,228" fill="url(#fBeam)" class="beamPulse"/>
+<rect x="0" y="236" width="520" height="104" fill="url(#fSea)"/>
+<rect x="0" y="236" width="520" height="1" fill="#355089" opacity=".5"/>
+<rect x="446.32" y="276.19" width="21.6" height="1.1" rx=".55" fill="#7f9cff" opacity="0.14"/><rect x="256.92" y="290.44" width="6.1" height="1.1" rx=".55" fill="#7f9cff" opacity="0.12"/><rect x="175.56" y="287.04" width="17.09" height="1.1" rx=".55" fill="#f6c177" opacity="0.19"/><rect x="105.41" y="271.92" width="13.53" height="1.1" rx=".55" fill="#8b7cf6" opacity="0.08"/><rect x="360.93" y="278.06" width="16.09" height="1.1" rx=".55" fill="#8b7cf6" opacity="0.19"/><rect x="223.41" y="318.83" width="19.93" height="1.1" rx=".55" fill="#5fd8ff" opacity="0.14"/><rect x="138.33" y="256.47" width="20.59" height="1.1" rx=".55" fill="#7f9cff" opacity="0.19"/><rect x="14.35" y="286.25" width="13.44" height="1.1" rx=".55" fill="#8b7cf6" opacity="0.15"/><rect x="416.36" y="272.12" width="16.87" height="1.1" rx=".55" fill="#f6c177" opacity="0.13"/><rect x="163.95" y="300.3" width="15.73" height="1.1" rx=".55" fill="#5fd8ff" opacity="0.1"/><rect x="339.43" y="265.54" width="22.77" height="1.1" rx=".55" fill="#8b7cf6" opacity="0.13"/><rect x="239.44" y="249.26" width="16.86" height="1.1" rx=".55" fill="#8b7cf6" opacity="0.12"/><rect x="210.79" y="294.53" width="9.42" height="1.1" rx=".55" fill="#8b7cf6" opacity="0.2"/><rect x="244.35" y="266.23" width="8.93" height="1.1" rx=".55" fill="#5fd8ff" opacity="0.18"/><rect x="63.05" y="280.84" width="11.35" height="1.1" rx=".55" fill="#8b7cf6" opacity="0.21"/><rect x="139.69" y="292.71" width="24.54" height="1.1" rx=".55" fill="#f6c177" opacity="0.18"/><rect x="487" y="284.07" width="7.86" height="1.1" rx=".55" fill="#f6c177" opacity="0.11"/><rect x="244.58" y="310.2" width="19.21" height="1.1" rx=".55" fill="#5fd8ff" opacity="0.22"/><rect x="71.89" y="292.72" width="16.45" height="1.1" rx=".55" fill="#8b7cf6" opacity="0.18"/><rect x="468.5" y="253.02" width="17.49" height="1.1" rx=".55" fill="#8b7cf6" opacity="0.19"/><rect x="302.27" y="266.68" width="15.36" height="1.1" rx=".55" fill="#f6c177" opacity="0.16"/><rect x="305.35" y="296.91" width="15.13" height="1.1" rx=".55" fill="#5fd8ff" opacity="0.08"/><rect x="309.09" y="302.67" width="12.36" height="1.1" rx=".55" fill="#f6c177" opacity="0.11"/><rect x="376.48" y="279.31" width="27.5" height="1.1" rx=".55" fill="#f6c177" opacity="0.16"/><path d="M103.66822572425008,249 q60,-4 120,0 t120,0 t120,0" fill="none" stroke="#1b3562" stroke-width=".8" opacity=".28"/><path d="M67.64554580673575,265 q60,-4 120,0 t120,0 t120,0" fill="none" stroke="#1b3562" stroke-width=".8" opacity=".28"/><path d="M59.27482429891825,281 q60,-4 120,0 t120,0 t120,0" fill="none" stroke="#1b3562" stroke-width=".8" opacity=".28"/><path d="M88.77972532063723,297 q60,-4 120,0 t120,0 t120,0" fill="none" stroke="#1b3562" stroke-width=".8" opacity=".28"/>
+<g opacity=".92"><path d="M132,238 Q142,244 156,238 L152,234 H136 Z" fill="#02050d"/><path d="M144,234 V213" stroke="#0b1630" stroke-width="1.2"/><path d="M145,216 L156,232 H145 Z" fill="#0d1934"/><circle cx="144" cy="212" r="4" fill="#f6c177" opacity=".14"/><circle cx="144" cy="212" r="1.2" fill="#ffd79a"/></g>
+<path d="M520,340 V260 L504,252 L488,260 L474,250 L446,258 L424,270 L398,282 L376,296 L360,318 L352,340 Z" fill="#02040c"/><path d="M520,260 L504,252 L488,260 L474,250 L446,258 L424,270 L398,282 L376,296" fill="none" stroke="#233960" stroke-width=".9" opacity=".45"/>
+<circle cx="462" cy="212" r="22" fill="url(#fLamp)"/><path d="M454,244 L458,210 H466 L470,244 Z" fill="url(#fTower)"/><rect x="455" y="205" width="14" height="3.5" rx="1.2" fill="#101b36"/><path d="M457,201 H467 V209 H457 Z" fill="#ffe2a8" filter="url(#fGlow)"/><path d="M456,201 L462,192 L468,201 Z" fill="#0d1730"/>
+<circle cx="260" cy="36" r="26" fill="url(#fStarHalo)"/>
+<path d="M260,24 L263,33 L272,36 L263,39 L260,48 L257,39 L248,36 L257,33 Z" fill="url(#fStar)" filter="url(#fGlow)"/>
+<circle cx="236" cy="39" r="1.3" fill="#5fd8ff" class="tw0"/><circle cx="285" cy="32" r="1.1" fill="#ff7eb6" class="tw1"/>
+<text x="260" y="92" text-anchor="middle" font-family="'Cormorant Garamond','Palatino Linotype','Book Antiqua','Iowan Old Style',Georgia,'Times New Roman',serif" font-style="italic" font-size="24.5" fill="#f5f8ff">“Be still, but awake.”</text>
+<text x="260" y="126" text-anchor="middle" direction="rtl" font-family="Tahoma,'Segoe UI','Noto Sans Arabic',sans-serif" font-size="16.5" fill="#b9c7e8">آرام باش، اما بیدار.</text>
+<text x="260" y="160" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.2" letter-spacing="2" fill="#b3a5ff">EXPLORE THE REPOSITORIES ↗</text>
+<path d="M174,171 H346" stroke="#2b3c62" stroke-width=".9"/>
+<text x="260" y="324" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="7.4" letter-spacing="1.4" fill="#7789ad">OPEN SOURCE · BUILT AFTER DARK · © 2026</text>
+</g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="80" viewBox="0 0 900 80" role="img" aria-label="Toolkit: PowerShell, Node.js, JavaScript, C#, Windows, Linux, GitHub Actions, Security, Networking, Automation">
+<title>Toolkit: PowerShell, Node.js, JavaScript, C#, Windows, Linux, GitHub Actions, Security, Networking, Automation</title>
+
+<rect width="900" height="80" fill="#04060f"/><svg x="34" y="10" width="109" height="26" viewBox="0 0 109 26"><rect x=".5" y=".5" width="108" height="25" rx="12.5" fill="#08101f" stroke="#1f2e4e"/>
+<path d="M13,4.5 H96" stroke="#ffffff" stroke-opacity=".07" stroke-linecap="round"/>
+<circle cx="15.5" cy="13" r="5" fill="#5391FE" opacity=".14"/>
+<circle cx="15.5" cy="13" r="2.1" fill="#5391FE"/>
+<text x="24" y="16.6" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.3" letter-spacing="1.15" fill="#d2dcf2">POWERSHELL</text></svg><svg x="151" y="10" width="88" height="26" viewBox="0 0 88 26"><rect x=".5" y=".5" width="87" height="25" rx="12.5" fill="#08101f" stroke="#1f2e4e"/>
+<path d="M13,4.5 H75" stroke="#ffffff" stroke-opacity=".07" stroke-linecap="round"/>
+<circle cx="15.5" cy="13" r="5" fill="#5FA04E" opacity=".14"/>
+<circle cx="15.5" cy="13" r="2.1" fill="#5FA04E"/>
+<text x="24" y="16.6" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.3" letter-spacing="1.15" fill="#d2dcf2">NODE.JS</text></svg><svg x="247" y="10" width="109" height="26" viewBox="0 0 109 26"><rect x=".5" y=".5" width="108" height="25" rx="12.5" fill="#08101f" stroke="#1f2e4e"/>
+<path d="M13,4.5 H96" stroke="#ffffff" stroke-opacity=".07" stroke-linecap="round"/>
+<circle cx="15.5" cy="13" r="5" fill="#F7DF1E" opacity=".14"/>
+<circle cx="15.5" cy="13" r="2.1" fill="#F7DF1E"/>
+<text x="24" y="16.6" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.3" letter-spacing="1.15" fill="#d2dcf2">JAVASCRIPT</text></svg><svg x="364" y="10" width="54" height="26" viewBox="0 0 54 26"><rect x=".5" y=".5" width="53" height="25" rx="12.5" fill="#08101f" stroke="#1f2e4e"/>
+<path d="M13,4.5 H41" stroke="#ffffff" stroke-opacity=".07" stroke-linecap="round"/>
+<circle cx="15.5" cy="13" r="5" fill="#A78BFA" opacity=".14"/>
+<circle cx="15.5" cy="13" r="2.1" fill="#A78BFA"/>
+<text x="24" y="16.6" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.3" letter-spacing="1.15" fill="#d2dcf2">C#</text></svg><svg x="426" y="10" width="88" height="26" viewBox="0 0 88 26"><rect x=".5" y=".5" width="87" height="25" rx="12.5" fill="#08101f" stroke="#1f2e4e"/>
+<path d="M13,4.5 H75" stroke="#ffffff" stroke-opacity=".07" stroke-linecap="round"/>
+<circle cx="15.5" cy="13" r="5" fill="#2EA6FF" opacity=".14"/>
+<circle cx="15.5" cy="13" r="2.1" fill="#2EA6FF"/>
+<text x="24" y="16.6" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.3" letter-spacing="1.15" fill="#d2dcf2">WINDOWS</text></svg><svg x="522" y="10" width="75" height="26" viewBox="0 0 75 26"><rect x=".5" y=".5" width="74" height="25" rx="12.5" fill="#08101f" stroke="#1f2e4e"/>
+<path d="M13,4.5 H62" stroke="#ffffff" stroke-opacity=".07" stroke-linecap="round"/>
+<circle cx="15.5" cy="13" r="5" fill="#FCC624" opacity=".14"/>
+<circle cx="15.5" cy="13" r="2.1" fill="#FCC624"/>
+<text x="24" y="16.6" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.3" letter-spacing="1.15" fill="#d2dcf2">LINUX</text></svg><svg x="34" y="44" width="136" height="26" viewBox="0 0 136 26"><rect x=".5" y=".5" width="135" height="25" rx="12.5" fill="#08101f" stroke="#1f2e4e"/>
+<path d="M13,4.5 H123" stroke="#ffffff" stroke-opacity=".07" stroke-linecap="round"/>
+<circle cx="15.5" cy="13" r="5" fill="#5B8CFF" opacity=".14"/>
+<circle cx="15.5" cy="13" r="2.1" fill="#5B8CFF"/>
+<text x="24" y="16.6" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.3" letter-spacing="1.15" fill="#d2dcf2">GITHUB ACTIONS</text></svg><svg x="178" y="44" width="95" height="26" viewBox="0 0 95 26"><rect x=".5" y=".5" width="94" height="25" rx="12.5" fill="#08101f" stroke="#1f2e4e"/>
+<path d="M13,4.5 H82" stroke="#ffffff" stroke-opacity=".07" stroke-linecap="round"/>
+<circle cx="15.5" cy="13" r="5" fill="#FF7EB6" opacity=".14"/>
+<circle cx="15.5" cy="13" r="2.1" fill="#FF7EB6"/>
+<text x="24" y="16.6" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.3" letter-spacing="1.15" fill="#d2dcf2">SECURITY</text></svg><svg x="281" y="44" width="109" height="26" viewBox="0 0 109 26"><rect x=".5" y=".5" width="108" height="25" rx="12.5" fill="#08101f" stroke="#1f2e4e"/>
+<path d="M13,4.5 H96" stroke="#ffffff" stroke-opacity=".07" stroke-linecap="round"/>
+<circle cx="15.5" cy="13" r="5" fill="#4CD7FF" opacity=".14"/>
+<circle cx="15.5" cy="13" r="2.1" fill="#4CD7FF"/>
+<text x="24" y="16.6" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.3" letter-spacing="1.15" fill="#d2dcf2">NETWORKING</text></svg><svg x="398" y="44" width="109" height="26" viewBox="0 0 109 26"><rect x=".5" y=".5" width="108" height="25" rx="12.5" fill="#08101f" stroke="#1f2e4e"/>
+<path d="M13,4.5 H96" stroke="#ffffff" stroke-opacity=".07" stroke-linecap="round"/>
+<circle cx="15.5" cy="13" r="5" fill="#A78BFA" opacity=".14"/>
+<circle cx="15.5" cy="13" r="2.1" fill="#A78BFA"/>
+<text x="24" y="16.6" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.3" letter-spacing="1.15" fill="#d2dcf2">AUTOMATION</text></svg><text x="866" y="27" text-anchor="end" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="7.6" letter-spacing="1.9" fill="#5f7194">THE USUAL SUSPECTS</text><text x="866" y="59" text-anchor="end" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="7.6" letter-spacing="1.9" fill="#5f7194">PLUS CURIOSITY</text>
+</svg>

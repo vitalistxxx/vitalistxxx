@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="132" viewBox="0 0 520 132" role="img" aria-label="vitalistxxx/TelegramSession — Local-only forensics lab: copies Telegram Desktop tdata and verifies file hashes. No exfiltration.">
+<title>vitalistxxx/TelegramSession — Local-only forensics lab: copies Telegram Desktop tdata and verifies file hashes. No exfiltration.</title>
+<defs><clipPath id="cClip"><rect x="10" y="4" width="500" height="122" rx="15"/></clipPath>
+  <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1224"/><stop offset=".55" stop-color="#080e1c"/><stop offset="1" stop-color="#060a16"/></linearGradient>
+  <radialGradient id="tint" cx=".12" cy=".35" r=".8"><stop offset="0" stop-color="#5fd8ff" stop-opacity=".14"/><stop offset="1" stop-color="#5fd8ff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111c37"/><stop offset="1" stop-color="#070d1c"/></linearGradient>
+  <filter id="soft" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="11"/></filter></defs>
+<rect width="520" height="132" fill="#04060f"/>
+<g clip-path="url(#cClip)">
+<rect x="10" y="4" width="500" height="122" fill="url(#cbg)"/>
+<rect x="10" y="4" width="500" height="122" fill="url(#tint)"/>
+<path d="M28 5 H492" stroke="#ffffff" stroke-opacity=".07"/>
+<circle cx="478" cy="30" r="1.2" fill="#5fd8ff" opacity=".3"/><circle cx="460" cy="48" r=".9" fill="#ffffff" opacity=".18"/><circle cx="488" cy="68" r=".8" fill="#5fd8ff" opacity=".26"/>
+</g>
+<rect x="10.5" y="4.5" width="499" height="121" rx="15" fill="none" stroke="#1d2b49"/>
+<rect x="10" y="28" width="3" height="44" rx="1.5" fill="#5fd8ff" opacity=".9"/>
+<ellipse cx="54" cy="48" rx="38" ry="34" fill="#5fd8ff" opacity=".13" filter="url(#soft)"/>
+<rect x="24" y="18" width="60" height="60" rx="13" fill="url(#tile)" stroke="#5fd8ff" stroke-opacity=".45"/>
+<g transform="translate(26.5,20.5) scale(.86)"><path d="M11,21 L58,6 L45,50 L34,36 L25,45 L26,32 Z" fill="#071021" stroke="#5fd8ff" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M26,32 L58,6" fill="none" stroke="#5fd8ff" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+<path d="M26,32 L25,45 L34,36" fill="none" stroke="#5fd8ff" stroke-width="1.9" stroke-linejoin="round" opacity=".75"/>
+<rect x="3" y="42" width="19" height="15" rx="4" fill="#071021" stroke="#5fd8ff" stroke-width="2"/>
+<path d="M7.5,42 V38 C7.5,31 17.5,31 17.5,38 V42" fill="none" stroke="#5fd8ff" stroke-width="2"/>
+<circle cx="12.5" cy="49.5" r="1.9" fill="#5fd8ff"/></g>
+<text x="98" y="37" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="17.4" font-weight="700" letter-spacing="-.3" fill="#f4f7ff">TelegramSession</text>
+<text x="452" y="35" text-anchor="end" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="7.3" letter-spacing="1.5" fill="#5fd8ff" opacity=".95">FORENSICS LAB</text>
+<circle cx="482" cy="31" r="14" fill="#0a1122" stroke="#31446f"/><path d="M477,36 L487,26 M480,26 H487 V33" stroke="#e3ebff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="98" y="58" font-family="'Segoe UI',Inter,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.2" fill="#a9b7d7">Local-only forensics lab: copies Telegram Desktop tdata and</text><text x="98" y="74.5" font-family="'Segoe UI',Inter,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.2" fill="#a9b7d7">verifies file hashes. No exfiltration.</text>
+<rect x="98" y="96" width="74" height="16.5" rx="8.25" fill="#0a1224" stroke="#21304f"/>
+<circle cx="106.2" cy="104.25" r="1.7" fill="#5fd8ff" opacity=".9"/>
+<text x="111.1" y="106.95" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="7.5" letter-spacing="1.2" fill="#9fb0d0">EDUCATION</text><rect x="177" y="96" width="33" height="16.5" rx="8.25" fill="#0a1224" stroke="#21304f"/>
+<circle cx="185.2" cy="104.25" r="1.7" fill="#5fd8ff" opacity=".9"/>
+<text x="190.1" y="106.95" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="7.5" letter-spacing="1.2" fill="#9fb0d0">C#</text><rect x="215" y="96" width="80" height="16.5" rx="8.25" fill="#0a1224" stroke="#21304f"/>
+<circle cx="223.2" cy="104.25" r="1.7" fill="#5fd8ff" opacity=".9"/>
+<text x="228.1" y="106.95" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="7.5" letter-spacing="1.2" fill="#9fb0d0">LOCAL-ONLY</text>
+</svg>

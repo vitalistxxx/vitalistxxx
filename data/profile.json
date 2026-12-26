@@ -1,0 +1,78 @@
+{
+  "user": "vitalistxxx",
+  "displayName": "vitalist",
+  "suffix": ".xxx",
+  "roles": ["Cyber Coder", "Automation", "Networking", "Security"],
+  "typing": [
+    "building OpenCode Unlimited",
+    "automating the quiet parts",
+    "exploring networks & security",
+    "learning in public, after dark"
+  ],
+  "labels": {
+    "works": {
+      "index": "01",
+      "title": "selected works",
+      "subtitle": "A FEW THINGS BUILT AFTER DARK",
+      "fa": "کارهای برگزیده"
+    },
+    "activity": {
+      "index": "02",
+      "title": "the last year",
+      "subtitle": "A YEAR OF SMALL SIGNALS",
+      "fa": "یک سال گذشته"
+    },
+    "after": {
+      "index": "03",
+      "title": "after hours",
+      "subtitle": "THE NIGHT DESK · STILL AWAKE",
+      "fa": "نیمه‌شب‌ها"
+    }
+  },
+  "works": [
+    {
+      "repo": "OpenCode-Unlimited",
+      "desc": "Keeps OpenCode's free-model sessions alive — unlimited-shield plugin, Arman VPN rotation watcher, and forensic timeline.",
+      "role": "FLAGSHIP BUILD",
+      "tags": ["PLUGIN", "AUTOMATION", "WINDOWS"],
+      "accent": "violet",
+      "icon": "terminal"
+    },
+    {
+      "repo": "KeyloggerPersist",
+      "desc": "Educational Windows security lab: low-level keyboard hook, scheduled-task persistence, local-only logs.",
+      "role": "SECURITY LAB",
+      "tags": ["EDUCATION", "WIN32", "LOCAL-ONLY"],
+      "accent": "amber",
+      "icon": "keyboard"
+    },
+    {
+      "repo": "TelegramSession",
+      "desc": "Local-only forensics lab: copies Telegram Desktop tdata and verifies file hashes. No exfiltration.",
+      "role": "FORENSICS LAB",
+      "tags": ["EDUCATION", "C#", "LOCAL-ONLY"],
+      "accent": "cyan",
+      "icon": "plane"
+    }
+  ],
+  "chips": [
+    { "slug": "powershell", "label": "PowerShell", "color": "#5391FE" },
+    { "slug": "nodejs", "label": "Node.js", "color": "#5FA04E" },
+    { "slug": "javascript", "label": "JavaScript", "color": "#F7DF1E" },
+    { "slug": "csharp", "label": "C#", "color": "#A78BFA" },
+    { "slug": "windows", "label": "Windows", "color": "#2EA6FF" },
+    { "slug": "linux", "label": "Linux", "color": "#FCC624" },
+    { "slug": "actions", "label": "GitHub Actions", "color": "#5B8CFF" },
+    { "slug": "security", "label": "Security", "color": "#FF7EB6" },
+    { "slug": "networking", "label": "Networking", "color": "#4CD7FF" },
+    { "slug": "automation", "label": "Automation", "color": "#A78BFA" }
+  ],
+  "persian": {
+    "stillAwake": "هنوز بیدارم",
+    "motto": "آرام باش، اما بیدار."
+  },
+  "quote": {
+    "en": "Be still, but awake.",
+    "fa": "آرام باش، اما بیدار."
+  }
+}
