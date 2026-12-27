@@ -36,13 +36,13 @@
       "isFork": false,
       "language": "JavaScript",
       "url": "https://github.com/vitalistxxx/vitalistxxx",
-      "pushedAt": "2026-12-26T16:50:07Z"
+      "pushedAt": "2026-12-26T22:09:20Z"
     },
     {
       "name": "OpenCode-Unlimited",
       "description": "Keeps OpenCode's free-model session alive: unlimited-shield plugin, Arman VPN rotation watcher and forensic timeline.",
       "stars": 0,
-      "forks": 0,
+      "forks": 1,
       "isFork": false,
       "language": "PowerShell",
       "url": "https://github.com/vitalistxxx/OpenCode-Unlimited",
@@ -57,43 +57,6 @@
     "repositories": 4,
     "restricted": 0,
     "weeks": [
-      [
-        {
-          "d": "2025-12-21",
-          "w": 0,
-          "c": 0
-        },
-        {
-          "d": "2025-12-22",
-          "w": 1,
-          "c": 0
-        },
-        {
-          "d": "2025-12-23",
-          "w": 2,
-          "c": 0
-        },
-        {
-          "d": "2025-12-24",
-          "w": 3,
-          "c": 0
-        },
-        {
-          "d": "2025-12-25",
-          "w": 4,
-          "c": 0
-        },
-        {
-          "d": "2025-12-26",
-          "w": 5,
-          "c": 0
-        },
-        {
-          "d": "2025-12-27",
-          "w": 6,
-          "c": 0
-        }
-      ],
       [
         {
           "d": "2025-12-28",
@@ -2016,6 +1979,13 @@
           "d": "2026-12-26",
           "w": 6,
           "c": 2
+        }
+      ],
+      [
+        {
+          "d": "2026-12-27",
+          "w": 0,
+          "c": 0
         }
       ]
     ]
