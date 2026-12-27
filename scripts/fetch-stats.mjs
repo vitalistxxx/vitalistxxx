@@ -41,6 +41,7 @@ const query = `query($login:String!,$from:DateTime!,$to:DateTime!){
         stargazerCount
         forkCount
         isFork
+        createdAt
         primaryLanguage{ name }
         url
         pushedAt
@@ -99,6 +100,7 @@ const stats = {
     stars: r.stargazerCount,
     forks: r.forkCount,
     isFork: r.isFork,
+    createdAt: r.createdAt,
     language: r.primaryLanguage ? r.primaryLanguage.name : null,
     url: r.url,
     pushedAt: r.pushedAt

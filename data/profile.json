@@ -1,78 +1,99 @@
 {
   "user": "vitalistxxx",
-  "displayName": "vitalist",
-  "suffix": ".xxx",
-  "roles": ["Cyber Coder", "Automation", "Networking", "Security"],
-  "typing": [
-    "building OpenCode Unlimited",
-    "automating the quiet parts",
-    "exploring networks & security",
-    "learning in public, after dark"
-  ],
+  "name": "vitalist",
+  "timezone": "Asia/Tehran",
+  "tagline": "Automation, security, and small tools.",
+  "taglineNote": "Self-taught, mostly in Windows and PowerShell.",
+  "motto": {
+    "text": "Age quod agis.",
+    "note": "do what you are doing"
+  },
+  "site": {
+    "url": "https://github.com/vitalistxxx",
+    "label": "github.com/vitalistxxx"
+  },
+  "portrait": {
+    "file": "banner.jpg",
+    "w": 1600,
+    "h": 681,
+    "alt": "A lone figure standing under the Milky Way",
+    "caption": "under the Milky Way"
+  },
+  "now": {
+    "auto": "Lately: working on {repo}."
+  },
+  "stats": {
+    "caption": "public repositories"
+  },
   "labels": {
     "works": {
-      "index": "01",
-      "title": "selected works",
-      "subtitle": "A FEW THINGS BUILT AFTER DARK",
-      "fa": "کارهای برگزیده"
+      "title": "Selected work",
+      "sub": "a few things I have built"
     },
-    "activity": {
-      "index": "02",
-      "title": "the last year",
-      "subtitle": "A YEAR OF SMALL SIGNALS",
-      "fa": "یک سال گذشته"
+    "year": {
+      "title": "The past year",
+      "sub": "contributions, week by week"
     },
-    "after": {
-      "index": "03",
-      "title": "after hours",
-      "subtitle": "THE NIGHT DESK · STILL AWAKE",
-      "fa": "نیمه‌شب‌ها"
-    }
+    "photos": {
+      "title": "Contact sheet",
+      "sub": "six frames from after dark"
+    },
+    "toolkit": "Toolkit",
+    "more": "all repositories"
+  },
+  "roles": {
+    "author": "author"
+  },
+  "year": {
+    "title": "{contributions} contributions in all.",
+    "sub": "{commits} commits · {issues} issue · {activeDays} active days"
+  },
+  "milestone": "{name} went public",
+  "footer": {
+    "quote": "Built quietly, in the open.",
+    "caption": "OPEN SOURCE · {year}"
   },
   "works": [
     {
-      "repo": "OpenCode-Unlimited",
-      "desc": "Keeps OpenCode's free-model sessions alive — unlimited-shield plugin, Arman VPN rotation watcher, and forensic timeline.",
-      "role": "FLAGSHIP BUILD",
-      "tags": ["PLUGIN", "AUTOMATION", "WINDOWS"],
-      "accent": "violet",
-      "icon": "terminal"
+      "repo": "vitalistxxx/OpenCode-Unlimited",
+      "desc": "Keeps OpenCode's free-model sessions alive.",
+      "note": "Unlimited-shield plugin, Arman VPN rotation watcher, and a forensic timeline."
     },
     {
-      "repo": "KeyloggerPersist",
-      "desc": "Educational Windows security lab: low-level keyboard hook, scheduled-task persistence, local-only logs.",
-      "role": "SECURITY LAB",
-      "tags": ["EDUCATION", "WIN32", "LOCAL-ONLY"],
-      "accent": "amber",
-      "icon": "keyboard"
+      "repo": "vitalistxxx/KeyloggerPersist",
+      "desc": "A Windows security lab: low-level keyboard hook and scheduled-task persistence.",
+      "note": "Local-only logging. Built for authorized testing and education."
     },
     {
-      "repo": "TelegramSession",
-      "desc": "Local-only forensics lab: copies Telegram Desktop tdata and verifies file hashes. No exfiltration.",
-      "role": "FORENSICS LAB",
-      "tags": ["EDUCATION", "C#", "LOCAL-ONLY"],
-      "accent": "cyan",
-      "icon": "plane"
+      "repo": "vitalistxxx/TelegramSession",
+      "desc": "A forensics lab for Telegram Desktop: copies the local session and checks its hashes.",
+      "note": "Local-only, no exfiltration. Built for authorized testing and education."
     }
   ],
   "chips": [
-    { "slug": "powershell", "label": "PowerShell", "color": "#5391FE" },
-    { "slug": "nodejs", "label": "Node.js", "color": "#5FA04E" },
-    { "slug": "javascript", "label": "JavaScript", "color": "#F7DF1E" },
-    { "slug": "csharp", "label": "C#", "color": "#A78BFA" },
-    { "slug": "windows", "label": "Windows", "color": "#2EA6FF" },
-    { "slug": "linux", "label": "Linux", "color": "#FCC624" },
-    { "slug": "actions", "label": "GitHub Actions", "color": "#5B8CFF" },
-    { "slug": "security", "label": "Security", "color": "#FF7EB6" },
-    { "slug": "networking", "label": "Networking", "color": "#4CD7FF" },
-    { "slug": "automation", "label": "Automation", "color": "#A78BFA" }
+    { "slug": "powershell", "label": "PowerShell", "color": "#7d9cc9", "query": "language:PowerShell" },
+    { "slug": "csharp", "label": "C#", "color": "#9d8fc7", "query": "language:C#" },
+    { "slug": "javascript", "label": "JavaScript", "color": "#c26d5c", "query": "language:JavaScript" },
+    { "slug": "nodejs", "label": "Node.js", "color": "#7fa58a" },
+    { "slug": "windows", "label": "Windows", "color": "#6f9bc7" },
+    { "slug": "linux", "label": "Linux", "color": "#b29a86" },
+    { "slug": "actions", "label": "GitHub Actions", "color": "#8b9cc7" },
+    { "slug": "security", "label": "Security", "color": "#c28392" }
   ],
-  "persian": {
-    "stillAwake": "هنوز بیدارم",
-    "motto": "آرام باش، اما بیدار."
-  },
-  "quote": {
-    "en": "Be still, but awake.",
-    "fa": "آرام باش، اما بیدار."
+  "photos": {
+    "rows": {
+      "wide": [[0, 1, 2], [3, 4, 5]],
+      "narrow": [[0, 1], [2, 3], [4, 5]]
+    },
+    "caption": "After dark: woods, peaks, open water, rain.",
+    "more": "all repositories",
+    "items": [
+      { "file": "forest.jpg", "w": 420, "h": 630, "alt": "A foggy forest road with one light burning far off" },
+      { "file": "stars.jpg", "w": 660, "h": 440, "alt": "Snow peaks under the Milky Way" },
+      { "file": "summit.jpg", "w": 660, "h": 440, "alt": "A lone snow summit above dark ridges at blue hour" },
+      { "file": "space.jpg", "w": 660, "h": 440, "alt": "An astronaut drifting above the blue edge of Earth" },
+      { "file": "wave.jpg", "w": 660, "h": 440, "alt": "Dark water rolling under a pale sky" },
+      { "file": "rain.jpg", "w": 420, "h": 630, "alt": "Rain running down a window in black and white" }
+    ]
   }
 }

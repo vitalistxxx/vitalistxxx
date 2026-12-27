@@ -1,0 +1,19 @@
+﻿{
+  "name": "vitalistxxx",
+  "private": true,
+  "description": "GitHub profile for @vitalistxxx — rendered from data/profile.json",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "glyphs": "node scripts/glyphs.mjs",
+    "fetch": "node scripts/fetch-stats.mjs",
+    "render": "node scripts/render-profile.mjs",
+    "pin": "node scripts/render-profile.mjs --pin",
+    "build": "node scripts/fetch-stats.mjs && node scripts/render-profile.mjs"
+  },
+  "devDependencies": {
+    "opentype.js": "^1.3.4"
+  }
+}

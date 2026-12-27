@@ -8,6 +8,10 @@ on:
     branches: [main]
     paths:
       - "data/profile.json"
+      - "data/photos/**"
+      - "data/wolf.json"
+      - "data/portrait-strokes.json"
+      - "data/glyphs.json"
       - "scripts/**"
       - ".github/workflows/refresh-profile.yml"
 
