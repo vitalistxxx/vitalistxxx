@@ -10,14 +10,14 @@
   "repositories": [
     {
       "name": "TelegramSession",
-      "description": "Educational lab: copies a local Telegram Desktop (UWP) tdata session and verifies file hashes. Local-only, no exfiltration. For authorized testing and education only.",
+      "description": "Educational lab: auto-detects and copies local Telegram Desktop (Store/MSIX, classic, portable) tdata or Telegram Web K (Chromium-based browser profile) sessions with SHA-256 verification. Picks the most recently used source; parallel verified copy; local-only, no exfiltration. Authorized testing/education only.",
       "stars": 0,
       "forks": 0,
       "isFork": false,
       "createdAt": "2026-12-25T12:04:29Z",
       "language": "C#",
       "url": "https://github.com/vitalistxxx/TelegramSession",
-      "pushedAt": "2026-12-25T12:21:55Z"
+      "pushedAt": "2026-12-27T13:41:22Z"
     },
     {
       "name": "KeyloggerPersist",
@@ -39,7 +39,7 @@
       "createdAt": "2026-12-25T12:02:56Z",
       "language": "JavaScript",
       "url": "https://github.com/vitalistxxx/vitalistxxx",
-      "pushedAt": "2026-12-27T07:21:18Z"
+      "pushedAt": "2026-12-27T07:21:48Z"
     },
     {
       "name": "OpenCode-Unlimited",
@@ -50,12 +50,12 @@
       "createdAt": "2026-12-25T10:38:07Z",
       "language": "PowerShell",
       "url": "https://github.com/vitalistxxx/OpenCode-Unlimited",
-      "pushedAt": "2026-12-25T11:35:50Z"
+      "pushedAt": "2026-12-27T13:19:04Z"
     }
   ],
   "contributions": {
-    "total": 43,
-    "commits": 38,
+    "total": 46,
+    "commits": 41,
     "pullRequests": 0,
     "issues": 1,
     "repositories": 4,
@@ -1989,7 +1989,7 @@
         {
           "d": "2026-12-27",
           "w": 0,
-          "c": 3
+          "c": 6
         }
       ]
     ]
