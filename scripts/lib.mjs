@@ -3,25 +3,36 @@ import { readFileSync } from 'node:fs';
 
 // One dark palette for every panel. The outer colour matches GitHub's dark canvas so the
 // rounded cards sit on the page without visible seams; everything inside is darker still.
+// Black canvas, blood red for the glowing eye, cold steel blue for everything the moon touches.
 export const C = {
   page: '#0d1117',
-  cardTop: '#0c0f15',
-  cardBottom: '#07090c',
-  line: '#2b333e',
-  hair: '#222a35',
-  ink: '#f2efe8',
-  sub: '#a9b0ba',
-  muted: '#727b88',
-  dim: '#4f5865',
-  accent: '#d23f45',
-  accentDim: '#7c272c',
-  night0: '#05070a',
-  night1: '#0a0e15',
-  night2: '#0f1620',
-  night3: '#16202d',
-  steel: '#7e95b0',
-  red: '#b9503f',
+  cardTop: '#090b11',
+  cardBottom: '#030407',
+  line: '#253149',
+  hair: '#1b2536',
+  ink: '#eef2f9',
+  sub: '#aab6cb',
+  muted: '#70809a',
+  dim: '#4c5a72',
+  accent: '#e02f3b',
+  accentGlow: '#ff4b56',
+  accentDim: '#7d1a23',
+  night0: '#020305',
+  night1: '#070b12',
+  night2: '#0c1421',
+  night3: '#14233a',
+  steel: '#7fa3d6',
+  steelHi: '#bed5f2',
+  blueDeep: '#122036',
+  red: '#b83a44',
 };
+
+// Film grain: a 128px tile of icy specks laid over every panel (data/grain.png).
+export const GRAIN = `data:image/png;base64,${readFileSync(new URL('../data/grain.png', import.meta.url)).toString('base64')}`;
+export const grainDefs = (id = 'grain') =>
+  `<defs><pattern id="${id}" width="128" height="128" patternUnits="userSpaceOnUse" patternTransform="rotate(11)"><image href="${GRAIN}" width="128" height="128"/></pattern></defs>`;
+export const grainOverlay = (w, h, opacity = 0.55, id = 'grain') =>
+  `<rect width="${w}" height="${h}" fill="url(#${id})" opacity="${opacity}"/>`;
 
 export const SERIF = `'EB Garamond',Georgia,'Times New Roman',serif`;
 export const SCRIPT = `'Herr Von Muellerhoff','EB Garamond',Georgia,serif`;

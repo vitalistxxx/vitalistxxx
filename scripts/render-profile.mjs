@@ -16,7 +16,7 @@ import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
   SERIF, SCRIPT, C, esc, r1, thousands, typePath, typeWidth, typeBounds, set, sys, fit, wrap,
-  sprite, motion, ENTER, enter, twinkle, breath, sparkle, spline, rng,
+  sprite, motion, ENTER, enter, twinkle, breath, sparkle, spline, rng, grainDefs, grainOverlay,
 } from './lib.mjs';
 import { WOLF, wolfFrames, constellation, ridge } from './scene.mjs';
 
@@ -83,8 +83,9 @@ const lately = (() => {
 const langColor = (name) => (cfg.chips || []).find((c) => c.label.toLowerCase() === String(name).toLowerCase())?.color || t.muted;
 
 // ---------- small shared pieces ----------
+// Every panel ends under the same film grain, so the art reads as one printed sheet.
 const svg = (w, h, title, body) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}" font-family="${SERIF}"><title>${esc(title)}</title>${body}</svg>\n`;
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}" font-family="${SERIF}"><title>${esc(title)}</title>${body}${grainDefs()}${grainOverlay(w, h)}</svg>\n`;
 
 const hairline = (x, y, w) => `<rect x="${r1(x)}" y="${y}" width="${r1(w)}" height="1" fill="${t.hair}"/>`;
 
@@ -96,16 +97,28 @@ const RIPPLE = '@keyframes rp{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.
 const ripples = (cx, y, widths) => widths.map((w, i) =>
   `<rect class="rp" style="animation-delay:${-i * 0.9}s" x="${r1(cx - w / 2)}" y="${y + i * 7}" width="${w}" height="1.5" rx="0.75" fill="${t.accent}" opacity="${[0.5, 0.34, 0.22, 0.12][i] || 0.12}"/>`).join('');
 
-// The moon at tonight's phase: a faint disc, the lit part over it, and a slow halo.
+// The blood moon at tonight's phase: a dark disc, the lit part in crimson over it, a slow red
+// ring and a soft bloom in the cold air.
 function moon(cx, cy, radius) {
   const c = Math.cos(2 * Math.PI * moonPhase), waxing = moonPhase < 0.5;
   // The lit limb is on the right while waxing; the terminator bulges toward the limb for a
   // crescent and away from it for a gibbous moon.
   const limb = waxing ? 1 : 0, terminator = (c > 0) === waxing ? 0 : 1;
   const lit = `M${cx} ${cy - radius}A${radius} ${radius} 0 0 ${limb} ${cx} ${cy + radius}A${r1(Math.max(0.1, Math.abs(c) * radius))} ${radius} 0 0 ${terminator} ${cx} ${cy - radius}Z`;
-  return `<circle class="ha" cx="${cx}" cy="${cy}" r="${r1(radius * 1.65)}" fill="none" stroke="${t.text}" stroke-width="1"/>` +
-    `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="${t.text}" opacity="0.1"/>` +
-    `<path d="${lit}" fill="${t.text}" opacity="0.92"/>`;
+  return `<clipPath id="mlit"><path d="${lit}"/></clipPath>` +
+    `<circle cx="${cx}" cy="${cy}" r="${r1(radius * 4.6)}" fill="url(#mglow)"/>` +
+    `<circle class="ha" cx="${cx}" cy="${cy}" r="${r1(radius * 1.65)}" fill="none" stroke="${t.accent}" stroke-width="1"/>` +
+    `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="#19070b" opacity="0.92"/>` +
+    `<path d="${lit}" fill="url(#blood)" opacity="0.96"/>` +
+    `<g clip-path="url(#mlit)">` +
+      `<rect x="${r1(cx - radius)}" y="${r1(cy - radius)}" width="${r1(radius * 2)}" height="${r1(radius * 2)}" fill="url(#mshade)"/>` +
+      `<g fill="#420a11" opacity="0.4">` +
+        `<ellipse cx="${r1(cx - radius * 0.32)}" cy="${r1(cy - radius * 0.22)}" rx="${r1(radius * 0.36)}" ry="${r1(radius * 0.28)}"/>` +
+        `<ellipse cx="${r1(cx + radius * 0.28)}" cy="${r1(cy + radius * 0.12)}" rx="${r1(radius * 0.3)}" ry="${r1(radius * 0.34)}"/>` +
+        `<ellipse cx="${r1(cx - radius * 0.08)}" cy="${r1(cy + radius * 0.42)}" rx="${r1(radius * 0.24)}" ry="${r1(radius * 0.16)}"/>` +
+        `<ellipse cx="${r1(cx + radius * 0.36)}" cy="${r1(cy - radius * 0.38)}" rx="${r1(radius * 0.18)}" ry="${r1(radius * 0.14)}"/>` +
+      `</g>` +
+    `</g>`;
 }
 
 // What falls through the sky this season: snow in winter, rain otherwise.
@@ -120,7 +133,7 @@ function weather({ x0, x1, y0, y1, count }) {
     const dur = winter ? 12 + random() * 9 : 3.6 + random() * 2.8;
     if (winter) {
       const s = 1.5 + random() * 1.4;
-      out += `<g transform="translate(${x} ${y0})"><g class="fall" style="animation-duration:${r1(dur)}s;animation-delay:${-r1(delay)}s"><g class="sway" style="animation-delay:${-r1(sway)}s"><rect width="${r1(s)}" height="${r1(s)}" fill="${t.text}" opacity="0.72"/></g></g></g>`;
+      out += `<g transform="translate(${x} ${y0})"><g class="fall" style="animation-duration:${r1(dur)}s;animation-delay:${-r1(delay)}s"><g class="sway" style="animation-delay:${-r1(sway)}s"><rect width="${r1(s)}" height="${r1(s)}" fill="${t.steelHi}" opacity="0.78"/></g></g></g>`;
     } else {
       out += `<g transform="translate(${x} ${y0})"><g class="fall" style="animation-duration:${r1(dur)}s;animation-delay:${-r1(delay)}s"><rect width="1" height="11" transform="skewX(-11)" fill="${t.steel}" opacity="0.4"/></g></g>`;
     }
@@ -147,6 +160,9 @@ function portrait(mode = 'wide') {
   const noteSize = narrow ? 13 : 16.5, siteSize = narrow ? 13.5 : 16.5;
   const lines = narrow ? { tag: 38, note: 61, site: 84 } : { tag: 52, note: 79, site: 105 };
   const ruleDrop = narrow ? 13 : 19;
+  const dotBox = typeBounds('.', { size: nameSize, font: 'italic' });
+  const dotX = pad + nameW + 1 + (dotBox.minX + dotBox.maxX) / 2;
+  const dotY = nameY + (dotBox.minY + dotBox.maxY) / 2;
   const pic = `x="${r1(frameX + mat)}" y="${r1(frameY + mat)}" width="${r1(picW)}" height="${r1(picH)}"`;
   const capY = Math.round(frameY + frameH) + 21;
   const midX = frameX + frameW / 2, midY = frameY + frameH / 2;
@@ -193,24 +209,26 @@ function portrait(mode = 'wide') {
   const css = motion(
     '@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.dr{animation:dr 1.6s .5s ease-out both}' +
     '@keyframes fm{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.fm{animation:fm 6.4s .4s cubic-bezier(.4,.1,.2,1) both}' +
-    ENTER + breath('dot', 0.4, 4.8) +
+    ENTER + breath('dot', 0.4, 4.8) + breath('dg', 0.45, 4.8) +
     `@keyframes on{from{opacity:0}to{opacity:1}}.bs{animation:on .3s ease-out both}.gd{animation:on 1s .25s ease-out both}.b1{animation:on .8s ${r1(painted + 0.5)}s ease-in-out both}.b2{animation:on 1.2s ${r1(painted + 1.1)}s ease-in-out both}`,
-    '.dr,.fm,.in,.dot,.bs,.gd,.b1,.b2');
+    '.dr,.fm,.in,.dot,.dg,.bs,.gd,.b1,.b2');
   const body = [
     `<style>${css}</style>`,
-    enter(0, set(pad, nameY, cfg.name, { size: nameSize, font: 'italic', fill: t.text }) +
-      `<g class="dot">${set(pad + nameW + 1, nameY, '.', { size: nameSize, fill: t.accent })}</g>`),
-    // A pen stroke under the name that draws itself once.
-    `<path class="dr" pathLength="1" d="M${pad} ${nameY + ruleDrop}c${r1(nameW * 0.19)} -7 ${r1(nameW * 0.38)} 5 ${r1(nameW * 0.58)} -2s${r1(nameW * 0.28)} -5 ${r1(nameW * 0.44)} 1" fill="none" stroke="${t.accent}" stroke-width="${narrow ? 1.6 : 1.8}" stroke-linecap="round" stroke-dasharray="1 1.2" opacity="0.8"/>`,
+    enter(0, `<circle class="dg" cx="${r1(dotX)}" cy="${r1(dotY)}" r="${r1(nameSize * 0.25)}" fill="url(#dglow)"/>` +
+      set(pad, nameY, cfg.name, { size: nameSize, font: 'italic', fill: t.text }) +
+      `<g class="dot">${set(pad + nameW + 1, nameY, '.', { size: nameSize, fill: t.accentGlow })}</g>`),
+    // A pen stroke under the name that draws itself once: a soft bleed, then the ink.
+    `<path class="dr" pathLength="1" d="M${pad} ${nameY + ruleDrop}c${r1(nameW * 0.19)} -7 ${r1(nameW * 0.38)} 5 ${r1(nameW * 0.58)} -2s${r1(nameW * 0.28)} -5 ${r1(nameW * 0.44)} 1" fill="none" stroke="${t.accent}" stroke-width="${narrow ? 5 : 6}" stroke-linecap="round" stroke-dasharray="1 1.2" opacity="0.14"/>` +
+      `<path class="dr" pathLength="1" d="M${pad} ${nameY + ruleDrop}c${r1(nameW * 0.19)} -7 ${r1(nameW * 0.38)} 5 ${r1(nameW * 0.58)} -2s${r1(nameW * 0.28)} -5 ${r1(nameW * 0.44)} 1" fill="none" stroke="${t.accent}" stroke-width="${narrow ? 1.6 : 1.8}" stroke-linecap="round" stroke-dasharray="1 1.2" opacity="0.95"/>`,
     enter(0.3, set(pad + 1, nameY + lines.tag, cfg.tagline, { size: tagSize, fill: t.text, spacing: 0.2 })),
     enter(0.5, set(pad + 1, nameY + lines.note, cfg.taglineNote, { size: noteSize, font: 'italic', fill: t.muted })),
     site ? enter(0.65, set(pad + 1, nameY + lines.site, site, { size: siteSize, font: 'italic', fill: t.accent }) +
       `<path transform="translate(${r1(pad + 1 + typeWidth(site, { size: siteSize, font: 'italic' }) + 6)} ${nameY + lines.site - 2})" d="M0 0L6 -6M1.6 -6H6V-1.6" fill="none" stroke="${t.accent}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>`) : '',
     `<clipPath id="pc"><rect ${pic} rx="2"/></clipPath>` +
-      `<defs><image id="ph" href="${p.uri}" ${pic} preserveAspectRatio="none"/><filter id="bl" filterUnits="userSpaceOnUse" x="${r1(frameX - 40)}" y="${r1(frameY - 40)}" width="${r1(frameW + 80)}" height="${r1(frameH + 80)}"><feGaussianBlur stdDeviation="6"/></filter></defs>` +
+      `<defs><radialGradient id="dglow"><stop offset="0" stop-color="${t.accentGlow}" stop-opacity="0.7"/><stop offset="0.45" stop-color="${t.accent}" stop-opacity="0.34"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></radialGradient><image id="ph" href="${p.uri}" ${pic} preserveAspectRatio="none"/><filter id="bl" filterUnits="userSpaceOnUse" x="${r1(frameX - 40)}" y="${r1(frameY - 40)}" width="${r1(frameW + 80)}" height="${r1(frameH + 80)}"><feGaussianBlur stdDeviation="6"/></filter></defs>` +
       `<g clip-path="url(#pc)">${paint}<use href="#ph" class="b1" filter="url(#bl)" transform="translate(${r1(midX)} ${r1(midY)}) scale(1.22) translate(${r1(-midX)} ${r1(-midY)})"/><use href="#ph" class="b2"/></g>`,
     // The frame, starting from its top left corner and going round.
-    `<path class="fm" pathLength="1" d="M${r1(frameX + 0.5)} ${r1(frameY + 0.5)}h${r1(frameW - 1)}v${r1(frameH - 1)}h${r1(1 - frameW)}z" fill="none" stroke="${t.muted}" stroke-width="1" stroke-dasharray="1 1.2" opacity="0.6"/>`,
+    `<path class="fm" pathLength="1" d="M${r1(frameX + 0.5)} ${r1(frameY + 0.5)}h${r1(frameW - 1)}v${r1(frameH - 1)}h${r1(1 - frameW)}z" fill="none" stroke="${t.steel}" stroke-width="1" stroke-dasharray="1 1.2" opacity="0.55"/>`,
     p.caption ? enter(1.4, set(W - pad, capY, p.caption, { size: 13, font: 'italic', fill: t.muted, anchor: 'end' })) : '',
   ];
   const height = Math.max(capY + 10, nameY + lines.site + 16);
@@ -237,13 +255,24 @@ function hero(mode) {
   const wolfW = cols * ws, wolfH = rows * ws;
   const wolfX = W - (narrow ? 8 : 12) - wolfW, wolfY = horizon - wolfH;
   const wolf = sprite(WOLF, frames, { x: wolfX, y: wolfY, s: ws, id: 'w' });
+  // The eye is the one red thing in the scene: a bloom that breathes over the open eye.
+  const eyeCells = [];
+  frames[0].rows.forEach((row, j) => [...row].forEach((ch, i) => { if (ch === 'e') eyeCells.push([i + 0.5, j + 0.5]); }));
+  const eye = eyeCells.length
+    ? [wolfX + (eyeCells.reduce((a, c) => a + c[0], 0) / eyeCells.length) * ws, wolfY + (eyeCells.reduce((a, c) => a + c[1], 0) / eyeCells.length) * ws]
+    : null;
+  const eyeGlow = eye
+    ? `<circle class="eg" cx="${r1(eye[0])}" cy="${r1(eye[1])}" r="${r1(ws * 7.2)}" fill="url(#eglow)"/>` +
+      `<circle cx="${r1(eye[0])}" cy="${r1(eye[1])}" r="${r1(ws * 0.6)}" fill="#ffe1e3" opacity="0.55"/>`
+    : '';
   const sky = { ...g.sky, y1: horizon };
   const wx = weather(sky);
 
   const css = motion(
     RIPPLE + twinkleRule(0.25) + wx.css +
     '@keyframes st{0%,100%{opacity:.2}50%{opacity:.95}}.st{animation:st 4.2s ease-in-out infinite}' +
-    '@keyframes ha{0%,100%{opacity:.05}50%{opacity:.22}}.ha{animation:ha 6s ease-in-out infinite}' +
+    '@keyframes ha{0%,100%{opacity:.12}50%{opacity:.42}}.ha{animation:ha 6s ease-in-out infinite}' +
+    '@keyframes eg{0%,100%{opacity:.42}50%{opacity:.95}}.eg{animation:eg 3.8s ease-in-out infinite}' +
     `@keyframes sh{0%{opacity:0;transform:translate(0,0)}2%{opacity:1}9%,100%{opacity:0;transform:translate(${g.shoot[2]}px,${g.shoot[3]}px)}}.sh{opacity:0;animation:sh 11s ease-in 3s infinite}` +
     '@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.dr{animation:dr 1.6s .5s ease-out both}' +
     ENTER + breath('dot', 0.4, 4.8) +
@@ -251,13 +280,15 @@ function hero(mode) {
     `@keyframes gl{0%{transform:translateX(-90px);opacity:0}6%{opacity:1}40%{opacity:1}48%,100%{transform:translateX(${W}px);opacity:0}}.gl{animation:gl 13s ease-in-out 2s infinite both}` +
     '@keyframes gw{0%,100%{opacity:.04}50%{opacity:.2}}.gw{animation:gw 7s ease-in-out infinite}' +
     '@keyframes cn{0%,100%{opacity:.08}50%{opacity:.3}}.cn{animation:cn 9s ease-in-out infinite}',
-    '.rp,.tw,.fall,.sway,.st,.ha,.sh,.dr,.in,.dot,.hz,.gl,.gw,.cn');
+    '.rp,.tw,.fall,.sway,.st,.ha,.eg,.sh,.dr,.in,.dot,.hz,.gl,.gw,.cn');
 
   const scene = [
+    `<circle cx="${g.moon[0]}" cy="${g.moon[1]}" r="${narrow ? 150 : 240}" fill="url(#bglow)"/>`,
+    `<rect x="0" y="${horizon - 86}" width="${W}" height="86" fill="url(#mist)"/>`,
     moon(...g.moon),
     constellation(wh, ...g.lupus),
-    g.stars.map(([x, y, s], i) => `<rect class="st" style="animation-delay:${-i * 0.7}s" x="${x}" y="${y}" width="${s}" height="${s}" fill="${t.text}"/>`).join(''),
-    `<path class="sh" d="M${g.shoot[0]} ${g.shoot[1]}l-30 12" fill="none" stroke="${t.text}" stroke-width="1.5" stroke-linecap="round"/>`,
+    g.stars.map(([x, y, s], i) => `<rect class="st" style="animation-delay:${-i * 0.7}s" x="${x}" y="${y}" width="${s}" height="${s}" fill="${t.steelHi}"/>`).join(''),
+    `<path class="sh" d="M${g.shoot[0]} ${g.shoot[1]}l-30 12" fill="none" stroke="${t.steelHi}" stroke-width="1.5" stroke-linecap="round"/>`,
   ].join('');
 
   // Left sky above the horizon when wide; under the horizon when narrow.
@@ -292,12 +323,20 @@ function hero(mode) {
 
   const body = [
     `<style>${wolf.css}${css}</style>`,
-    `<clipPath id="above"><rect x="0" y="0" width="${W}" height="${horizon}"/></clipPath>`,
-    `<defs><linearGradient id="glint"><stop offset="0" stop-color="${t.accent}" stop-opacity="0"/><stop offset="0.5" stop-color="${t.accent}" stop-opacity="0.95"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></linearGradient></defs>`,
+    `<clipPath id="above"><rect x="0" y="0" width="${W}" height="${horizon}"/></clipPath>` +
+      `<defs>` +
+      `<linearGradient id="glint"><stop offset="0" stop-color="${t.accent}" stop-opacity="0"/><stop offset="0.5" stop-color="${t.accentGlow}" stop-opacity="0.95"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></linearGradient>` +
+      `<linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.steel}" stop-opacity="0"/><stop offset="1" stop-color="${t.steel}" stop-opacity="0.16"/></linearGradient>` +
+      `<radialGradient id="bglow"><stop offset="0" stop-color="${t.steel}" stop-opacity="0.34"/><stop offset="0.5" stop-color="${t.steel}" stop-opacity="0.12"/><stop offset="1" stop-color="${t.steel}" stop-opacity="0"/></radialGradient>` +
+      `<radialGradient id="mglow"><stop offset="0" stop-color="${t.accentGlow}" stop-opacity="0.52"/><stop offset="0.42" stop-color="${t.accent}" stop-opacity="0.2"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></radialGradient>` +
+      `<linearGradient id="blood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff676e"/><stop offset="0.55" stop-color="${t.accent}"/><stop offset="1" stop-color="#8c1a24"/></linearGradient>` +
+      `<radialGradient id="mshade" cx="0.32" cy="0.28" r="0.86"><stop offset="0" stop-color="#ff9297" stop-opacity="0.34"/><stop offset="0.45" stop-color="${t.accent}" stop-opacity="0"/><stop offset="1" stop-color="#2a0408" stop-opacity="0.64"/></radialGradient>` +
+      `<radialGradient id="eglow"><stop offset="0" stop-color="#ff2d3a" stop-opacity="0.6"/><stop offset="0.42" stop-color="#c81e2b" stop-opacity="0.22"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></radialGradient>` +
+      `</defs>`,
     enter(0.9, scene),
-    enter(0.7, wolf.svg),
+    enter(0.7, wolf.svg + eyeGlow),
     `<g clip-path="url(#above)">${wx.out}</g>`,
-    `<g class="hz">${hairline(pad, horizon, W - pad * 2)}</g>`,
+    `<g class="hz"><rect x="${pad}" y="${horizon}" width="${W - pad * 2}" height="1" fill="${t.steel}" opacity="0.42"/></g>`,
     `<rect class="gl" x="0" y="${horizon - 0.5}" width="90" height="2" fill="url(#glint)"/>`,
     enter(1.1, ripples(wolfX + wolfW / 2, horizon + 9, g.ripple)),
     ...words,
@@ -490,14 +529,16 @@ function year(mode) {
   const titleLine = fill(cfg.year.title), subLine = fill(cfg.year.sub);
   const body = [
     `<style>${css}</style>`,
-    `<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.accent}" stop-opacity="0.3"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0.02"/></linearGradient></defs>`,
+    `<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.steel}" stop-opacity="0.3"/><stop offset="1" stop-color="${t.steel}" stop-opacity="0.02"/></linearGradient></defs>`,
     enter(1.3, `<path class="se" d="${surface.d}L${r1(pad + width)} ${base + 6}L${pad} ${base + 6}Z" fill="url(#sea)"/>`),
-    enter(1.7, `<path class="sy" style="animation-delay:-2s;animation-duration:8s" d="${curve(7, 0.36, 2.1).d}" fill="none" stroke="${t.steel}" stroke-width="1" opacity="0.3"/>` +
-      `<path class="sy" d="${curve(5, 0.68, 1.1).d}" fill="none" stroke="${t.accent}" stroke-width="1" opacity="0.45"/>`),
-    `<path class="dw" pathLength="1" d="${surface.d}" fill="none" stroke="${t.accent}" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="1 1.2"/>`,
+    enter(1.7, `<path class="sy" style="animation-delay:-2s;animation-duration:8s" d="${curve(7, 0.36, 2.1).d}" fill="none" stroke="${t.steel}" stroke-width="1" opacity="0.36"/>` +
+      `<path class="sy" d="${curve(5, 0.68, 1.1).d}" fill="none" stroke="${t.accent}" stroke-width="1" opacity="0.4"/>`),
+    `<path class="dw" pathLength="1" d="${surface.d}" fill="none" stroke="${t.accent}" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 1.2" opacity="0.14"/>` +
+      `<path class="dw" pathLength="1" d="${surface.d}" fill="none" stroke="${t.accent}" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 1.2" opacity="0.3"/>` +
+      `<path class="dw" pathLength="1" d="${surface.d}" fill="none" stroke="${t.accentGlow}" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="1 1.2"/>`,
     enter(2.2, marks + glints.map((g, i) => sparkle(r1(g.x), r1(g.y - 9), 3.4, i * 1.3, t.accent)).join('')),
-    enter(2.7, `<circle class="pg" cx="${nowX}" cy="${nowY}" r="3" fill="none" stroke="${t.accent}" stroke-width="1.2"/>` +
-      `<circle cx="${nowX}" cy="${nowY}" r="3" fill="${t.accent}"/>`),
+    enter(2.7, `<circle class="pg" cx="${nowX}" cy="${nowY}" r="3" fill="none" stroke="${t.accentGlow}" stroke-width="1.2"/>` +
+      `<circle cx="${nowX}" cy="${nowY}" r="3" fill="${t.accentGlow}"/>`),
     enter(0, set(pad + 1, narrow ? 24 : 30, titleLine, { size: narrow ? 17 : 20, fill: t.text })),
     enter(0.15, set(pad + 1, narrow ? 44 : 54, subLine, { size: narrow ? 12.5 : 13.5, font: 'italic', fill: t.muted })),
     enter(2.4, months.filter((m, i) => i % monthGap === 0 && m.x < W - pad - 24).map((m) => set(m.x, base + 30, m.name, { size: 12, font: 'italic', fill: t.muted })).join('')),
@@ -554,6 +595,15 @@ function footer(mode) {
   const frames = wolfFrames(asleep);
   const s = narrow ? 1.3 : 1.5, w = frames[0].rows[0].length * s, h = frames[0].rows.length * s, top = 16;
   const mark = sprite(WOLF, frames, { x: (W - w) / 2, y: top, s, id: 'c' });
+  const eyeCells = [];
+  frames[0].rows.forEach((row, j) => [...row].forEach((ch, i) => { if (ch === 'e') eyeCells.push([i + 0.5, j + 0.5]); }));
+  const eye = eyeCells.length
+    ? [(W - w) / 2 + (eyeCells.reduce((a, c) => a + c[0], 0) / eyeCells.length) * s, top + (eyeCells.reduce((a, c) => a + c[1], 0) / eyeCells.length) * s]
+    : null;
+  const eyeGlow = eye
+    ? `<circle class="eg" cx="${r1(eye[0])}" cy="${r1(eye[1])}" r="${r1(s * 8.5)}" fill="url(#eglow)"/>` +
+      `<circle cx="${r1(eye[0])}" cy="${r1(eye[1])}" r="${r1(s * 0.6)}" fill="#ffe1e3" opacity="0.55"/>`
+    : '';
 
   // Closing line, centred, with a small sparkle either side.
   const quoteSize = narrow ? 18.5 : 21, quote = cfg.footer.quote;
@@ -579,21 +629,23 @@ function footer(mode) {
     '@keyframes sg{0%,82%{opacity:1}93%,100%{opacity:0}}.sg{animation:sg 14s linear infinite}' +
     '@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.dr{animation:dr 2.6s 3.4s cubic-bezier(.4,.5,.3,1) both}' +
     twinkleRule(0.25) + '@keyframes st{0%,100%{opacity:.25}50%{opacity:.95}}.st{animation:st 4.2s ease-in-out infinite}' +
-    '@keyframes ha{0%,100%{opacity:.06}50%{opacity:.24}}.ha{animation:ha 6s ease-in-out infinite}' +
+    '@keyframes ha{0%,100%{opacity:.12}50%{opacity:.5}}.ha{animation:ha 6s ease-in-out infinite}' +
+    '@keyframes eg{0%,100%{opacity:.45}50%{opacity:.95}}.eg{animation:eg 3.8s ease-in-out infinite}' +
     ENTER,
-    '.rp,.sw,.sg,.dr,.tw,.st,.ha,.in');
+    '.rp,.sw,.sg,.dr,.tw,.st,.ha,.eg,.in');
   const spark = (x, y, r, delay) => sparkle(x, y, r, delay, t.accent);
   const body = [
     `<style>${mark.css}${css}</style>`,
-    mark.svg,
+    mark.svg + eyeGlow,
     ripples(W / 2, top + h + 2, narrow ? [40, 22, 10] : [46, 26, 12]),
     spark(W / 2 - quoteW / 2 - 15, quoteY - quoteSize * 0.3, 3.4, 0),
     spark(W / 2 + quoteW / 2 + 15, quoteY - quoteSize * 0.3, 3.4, 1.8),
     set(W / 2, quoteY, quote, { size: quoteSize, fill: t.sub, anchor: 'middle', spacing: 0.4 }),
-    `<defs><clipPath id="sclip"><rect class="sw" x="${r1(signX - 12)}" y="${r1(signTop - 12)}" width="${r1(signW + 24)}" height="${r1(signH + 24)}"/></clipPath></defs>`,
+    `<defs><radialGradient id="eglow"><stop offset="0" stop-color="${t.accentGlow}" stop-opacity="0.66"/><stop offset="0.45" stop-color="${t.accent}" stop-opacity="0.24"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></radialGradient><clipPath id="sclip"><rect class="sw" x="${r1(signX - 12)}" y="${r1(signTop - 12)}" width="${r1(signW + 24)}" height="${r1(signH + 24)}"/></clipPath></defs>`,
     `<g class="sg"><g clip-path="url(#sclip)"><g transform="translate(${r1(tx)} ${r1(ty)}) scale(${Math.round(k * 1e4) / 1e4})"><path fill="${t.text}" d="${sigPath.d}"/></g></g></g>`,
-    // A small swash under the signature, drawn once the word has been written.
-    `<path class="dr" pathLength="1" d="M${r1(signX + signW * 0.08)} ${r1(capY - 16)}c${r1(signW * 0.24)} 4 ${r1(signW * 0.5)} -4 ${r1(signW * 0.78)} 1" fill="none" stroke="${t.accent}" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1 1.2" opacity="0.8"/>`,
+    // A small swash under the signature, drawn once the word has been written: a soft bleed, then the ink.
+    `<path class="dr" pathLength="1" d="M${r1(signX + signW * 0.08)} ${r1(capY - 16)}c${r1(signW * 0.24)} 4 ${r1(signW * 0.5)} -4 ${r1(signW * 0.78)} 1" fill="none" stroke="${t.accent}" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 1.2" opacity="0.14"/>` +
+      `<path class="dr" pathLength="1" d="M${r1(signX + signW * 0.08)} ${r1(capY - 16)}c${r1(signW * 0.24)} 4 ${r1(signW * 0.5)} -4 ${r1(signW * 0.78)} 1" fill="none" stroke="${t.accent}" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1 1.2" opacity="0.9"/>`,
     enter(0.6, set(W / 2, capY, caption, { size: narrow ? 8.5 : 9, fill: t.muted, spacing: 1.4, anchor: 'middle' })),
     // The band fades out at both ends rather than stopping at the edge.
     `<defs><linearGradient id="fade"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.07" stop-color="#fff"/><stop offset="0.93" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
@@ -610,7 +662,7 @@ function chip(text, { plain = false, color } = {}) {
   const textW = typeWidth(text, { size, font });
   const dot = !plain && color;
   const w = Math.ceil(textW + (dot ? 35 : 24)), h = 26;
-  const body = (plain ? '' : `<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="${(h - 1) / 2}" fill="none" stroke="${t.hair}"/>`) +
+  const body = (plain ? '' : `<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="${(h - 1) / 2}" fill="#080c13" stroke="${t.line}"/>`) +
     (dot ? `<circle cx="13" cy="13" r="2.6" fill="${color}"/>` : '') +
     set(plain ? 0 : dot ? 23 : 12, 18, text, { size, font, fill: plain ? t.muted : t.sub });
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(text)}"><title>${esc(text)}</title>${body}</svg>\n`;

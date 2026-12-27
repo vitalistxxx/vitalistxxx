@@ -12,6 +12,7 @@ on:
       - "data/wolf.json"
       - "data/portrait-strokes.json"
       - "data/glyphs.json"
+      - "data/grain.png"
       - "scripts/**"
       - ".github/workflows/refresh-profile.yml"
 

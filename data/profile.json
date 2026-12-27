@@ -71,14 +71,14 @@
     }
   ],
   "chips": [
-    { "slug": "powershell", "label": "PowerShell", "color": "#7d9cc9", "query": "language:PowerShell" },
-    { "slug": "csharp", "label": "C#", "color": "#9d8fc7", "query": "language:C#" },
-    { "slug": "javascript", "label": "JavaScript", "color": "#c26d5c", "query": "language:JavaScript" },
-    { "slug": "nodejs", "label": "Node.js", "color": "#7fa58a" },
-    { "slug": "windows", "label": "Windows", "color": "#6f9bc7" },
-    { "slug": "linux", "label": "Linux", "color": "#b29a86" },
-    { "slug": "actions", "label": "GitHub Actions", "color": "#8b9cc7" },
-    { "slug": "security", "label": "Security", "color": "#c28392" }
+    { "slug": "powershell", "label": "PowerShell", "color": "#5f8fd6", "query": "language:PowerShell" },
+    { "slug": "csharp", "label": "C#", "color": "#b35a7d", "query": "language:C#" },
+    { "slug": "javascript", "label": "JavaScript", "color": "#e14b4b", "query": "language:JavaScript" },
+    { "slug": "nodejs", "label": "Node.js", "color": "#78a4c4" },
+    { "slug": "windows", "label": "Windows", "color": "#4d9ae0" },
+    { "slug": "linux", "label": "Linux", "color": "#c9575f" },
+    { "slug": "actions", "label": "GitHub Actions", "color": "#7f8fd9" },
+    { "slug": "security", "label": "Security", "color": "#d8404a" }
   ],
   "photos": {
     "rows": {
